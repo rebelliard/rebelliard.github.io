@@ -237,7 +237,15 @@ const top = [...skills].reverse()
     outline-offset: 4px;
     border-radius: 2px;
   }
+  /* Phones: smaller plates and a tighter stack, so the whole drawing fits in the first screen. */
   @media (max-width: 480px) {
+    .xv {
+      --pw: 120px;
+      --gap: 48px;
+    }
+  }
+  /* Very narrow phones: long labels wrap to two lines, so give each row more room. */
+  @media (max-width: 359px) {
     .xv {
       --gap: 66px;
     }
