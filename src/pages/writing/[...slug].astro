@@ -12,7 +12,12 @@ export async function getStaticPaths() {
 const { post } = Astro.props
 const { Content, headings } = await render(post)
 const sections = headings.filter((h) => h.depth === 2)
-const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+const fmt = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
 ---
 
 <Base title={post.data.title} description={post.data.description} theme="paper" type="article">
@@ -48,7 +53,7 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
       <Content />
     </div>
     <p class="back">
-      <a href="/writing">All writing</a>
+      <a href="/writing/">All writing</a>
     </p>
   </article>
 </Base>
@@ -56,8 +61,6 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
 <style>
   .essay {
     padding-block: clamp(24px, 5vw, 56px) 0;
-    max-width: calc(var(--measure) + 2 * var(--gutter));
-    margin-inline: auto;
   }
   .meta {
     display: flex;
@@ -84,6 +87,8 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
     border-radius: 12px;
     padding: 16px 20px;
     margin-bottom: 20px;
+    font-size: var(--text-size);
+    line-height: var(--leading);
   }
   .tldr ul,
   .toc ol {
@@ -95,6 +100,8 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
   }
   .toc {
     margin-bottom: 28px;
+    font-size: var(--text-size);
+    line-height: var(--leading);
   }
   .toc li {
     margin-bottom: 4px;
@@ -138,5 +145,8 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
   }
   .back {
     margin-top: 40px;
+  }
+  .essay > * {
+    max-width: var(--measure);
   }
 </style>

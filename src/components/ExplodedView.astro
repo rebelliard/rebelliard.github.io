@@ -198,7 +198,10 @@ const top = [...skills].reverse()
     fill: #ff7259;
   }
   .plate[aria-pressed='true'] .top {
-    stroke-width: 3;
+    stroke-width: 3.5;
+  }
+  .plate[aria-pressed='true']:not(.current) .top {
+    fill: #7fa3fb;
   }
   .lab {
     position: relative;
@@ -230,7 +233,7 @@ const top = [...skills].reverse()
     font-size: 1.0625rem;
   }
   .yr {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     color: var(--blue-mute);
   }
   .plate[aria-pressed='true'] .nm {
@@ -241,8 +244,13 @@ const top = [...skills].reverse()
     outline: none;
   }
   .plate:focus-visible .lab {
-    outline: 3px solid var(--red);
+    outline: 3px solid #fff;
     outline-offset: 4px;
     border-radius: 2px;
+  }
+  @media (max-width: 480px) {
+    .xv {
+      --gap: 66px;
+    }
   }
 </style>

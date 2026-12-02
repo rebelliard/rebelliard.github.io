@@ -13,9 +13,17 @@ interface Props {
   description?: string
   theme?: 'blueprint' | 'paper'
   type?: 'website' | 'article'
+  /** For pages that should not be indexed or have a canonical URL, such as 404. */
+  noindex?: boolean
 }
 
-const { title, description = site.description, theme = 'blueprint', type = 'website' } = Astro.props
+const {
+  title,
+  description = site.description,
+  theme = 'blueprint',
+  type = 'website',
+  noindex = false,
+} = Astro.props
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, Staff Engineer`
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const og = new URL('/og.png', Astro.site)
@@ -29,7 +37,7 @@ const hasFeed = (await getCollection('writing', (p) => !p.data.draft)).length > 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {hasFeed && (
@@ -45,7 +53,7 @@ const hasFeed = (await getCollection('writing', (p) => !p.data.draft)).length > 
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title ?? site.name} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -72,7 +80,14 @@ const hasFeed = (await getCollection('writing', (p) => !p.data.draft)).length > 
       // Keep "years of shipping software" current without a new deploy.
       {
         const start = document.documentElement.dataset.careerStart
-        const y = Math.floor((Date.now() - Date.parse(start + 'T00:00:00Z')) / (365.2425 * 864e5))
+        const s = new Date(start + 'T00:00:00Z')
+        const n = new Date()
+        let y = n.getUTCFullYear() - s.getUTCFullYear()
+        if (
+          n.getUTCMonth() < s.getUTCMonth() ||
+          (n.getUTCMonth() === s.getUTCMonth() && n.getUTCDate() < s.getUTCDate())
+        )
+          y--
         if (y > 0) document.querySelectorAll('[data-years]').forEach((e) => (e.textContent = y))
       }
     </script>

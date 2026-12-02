@@ -3,11 +3,13 @@ import { site } from '../data/site'
 import SocialLinks from './SocialLinks.astro'
 ---
 
-<footer class="site-footer wrap">
-  <p>
-    {site.name}. {site.role}. {site.location}.
-  </p>
-  <SocialLinks />
+<footer class="wrap">
+  <div class="site-footer">
+    <p>
+      {site.name}. {site.role}. {site.location}.
+    </p>
+    <SocialLinks />
+  </div>
 </footer>
 
 <style>

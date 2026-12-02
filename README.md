@@ -36,7 +36,7 @@ The sample essay `teams-learn-ai.mdx` is a draft that shows the layout. Delete i
 
 ## Years of experience
 
-The "N years of shipping software" number comes from `careerStart` in `src/data/site.ts`. The build writes it, and a small inline script updates it in the browser. The deploy workflow also rebuilds every 2 January.
+The "N years of shipping software" number comes from `careerStart` in `src/data/site.ts`. The build writes it, and a small inline script updates it in the browser. The deploy workflow also rebuilds every 2 January. GitHub turns off scheduled workflows after 60 days without repository activity, so that run may not happen. The browser script still shows the right number to visitors with JavaScript, and you can run the workflow by hand from the Actions tab.
 
 ## Deploy
 

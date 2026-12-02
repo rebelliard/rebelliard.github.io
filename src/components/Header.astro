@@ -3,11 +3,11 @@ import { getCollection } from 'astro:content'
 import { site } from '../data/site'
 
 const posts = await getCollection('writing', (p) => import.meta.env.DEV || !p.data.draft)
-const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/'
 const items = [
-  { href: '/work', label: 'Work' },
-  ...(posts.length ? [{ href: '/writing', label: 'Writing' }] : []),
-  { href: '/now', label: 'Now' },
+  { href: '/work/', label: 'Work' },
+  ...(posts.length ? [{ href: '/writing/', label: 'Writing' }] : []),
+  { href: '/now/', label: 'Now' },
 ]
 ---
 

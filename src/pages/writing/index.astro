@@ -6,20 +6,31 @@ import { readingMinutes } from '../../lib/reading'
 const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 )
-const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+const fmt = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
 ---
 
 <Base title="Writing" theme="paper" description="Essays and notes on engineering teams and AI.">
   <section class="wrap page">
     <h1>Writing</h1>
     <p class="lede">
-      Essays and notes about engineering teams and AI. <a href="/rss.xml">RSS feed</a>
+      Essays and notes about engineering teams and AI.
+      {posts.length > 0 && (
+        <>
+          {' '}
+          <a href="/rss.xml">RSS feed</a>
+        </>
+      )}
     </p>
     {posts.length === 0 && <p>The first essays come in 2027.</p>}
     <ul>
       {posts.map((p) => (
         <li>
-          <a href={`/writing/${p.id}`}>{p.data.title}</a>
+          <a href={`/writing/${p.id}/`}>{p.data.title}</a>
           <p>{p.data.description}</p>
           <span>
             {fmt.format(p.data.date)}, {readingMinutes(p.body)} min read{p.data.draft && ', draft'}
@@ -61,9 +72,10 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
   }
   li p {
     margin: 6px 0 4px;
+    max-width: 62ch;
   }
   li span {
     color: var(--paper-mute);
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 </style>

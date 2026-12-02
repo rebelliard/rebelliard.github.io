@@ -68,7 +68,7 @@ const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.d
       <ul>
         {posts.map((p) => (
           <li>
-            <a href={`/writing/${p.id}`}>{p.data.title}</a>
+            <a href={`/writing/${p.id}/`}>{p.data.title}</a>
             <span>{p.data.description}</span>
           </li>
         ))}

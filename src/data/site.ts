@@ -142,8 +142,13 @@ export const jobs = [
   },
 ]
 
-/** Whole years since `careerStart`, as of `now`. */
+/** Whole calendar years since `careerStart`, as of `now` (UTC). */
 export function yearsSince(start = site.careerStart, now = new Date()) {
-  const ms = now.getTime() - new Date(start + 'T00:00:00Z').getTime()
-  return Math.floor(ms / (365.2425 * 24 * 60 * 60 * 1000))
+  const s = new Date(start + 'T00:00:00Z')
+  let y = now.getUTCFullYear() - s.getUTCFullYear()
+  const beforeAnniversary =
+    now.getUTCMonth() < s.getUTCMonth() ||
+    (now.getUTCMonth() === s.getUTCMonth() && now.getUTCDate() < s.getUTCDate())
+  if (beforeAnniversary) y--
+  return y
 }

@@ -38,7 +38,8 @@
   const html = document.documentElement
   const read = () => {
     try {
-      return JSON.parse(localStorage.getItem('reading') || '{}')
+      const v = JSON.parse(localStorage.getItem('reading') || '{}')
+      return v && typeof v === 'object' ? v : {}
     } catch {
       return {}
     }

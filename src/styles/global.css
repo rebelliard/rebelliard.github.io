@@ -18,7 +18,7 @@
   --font-text: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
   --gutter: max(5vw, 16px);
-  --measure: 38rem;
+  --measure: 33rem;
   --text-size: 1.125rem;
   --leading: 1.65;
 }
@@ -92,7 +92,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid currentColor;
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -124,7 +124,7 @@ h3 {
   top: 8px;
   z-index: 10;
   background: #fff;
-  color: #000;
+  color: #13245a;
   padding: 8px 12px;
 }
 .skip:focus {
