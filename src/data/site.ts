@@ -120,7 +120,7 @@ export const jobs = [
     start: 'Jun 2012',
     end: 'Sep 2017',
     company: 'Codemera',
-    role: 'Full Stack Developer, then Frontend Developer',
+    role: 'Full Stack Developer',
     place: 'Dominican\u00A0Republic',
     text: 'I was the lead AngularJS developer for web apps with Python back ends. I also helped build REST APIs.',
   },
