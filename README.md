@@ -16,7 +16,6 @@ Personal site of Rafael Belliard. Built with [Astro](https://astro.build) and MD
 
 - `src/data/site.ts`: all homepage, /work and footer copy. Skills (the plates), roles, beliefs, links.
 - `src/content/writing/`: essays as `.md` or `.mdx`. Front matter: `title`, `description`, `date`, `tldr` (1 to 5 short points), `draft`.
-- `src/pages/now.astro`: the /now page. Update it by hand.
 - `src/components/ExplodedView.astro`: the homepage drawing.
 
 ## Writing an essay

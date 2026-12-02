@@ -7,7 +7,6 @@ const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
 const items = [
   { href: '/work/', label: 'Work' },
   ...(posts.length ? [{ href: '/writing/', label: 'Writing' }] : []),
-  { href: '/now/', label: 'Now' },
 ]
 ---
 
