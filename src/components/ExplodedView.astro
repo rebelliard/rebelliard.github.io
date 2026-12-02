@@ -9,7 +9,7 @@ import { skills } from '../data/site'
 const top = [...skills].reverse()
 ---
 
-<div class="xv" role="group" aria-label="My skills, stacked by the year I added them">
+<div class="xv" role="group" aria-label="My skills, stacked by the year each one started">
   <ol>
     {top.map((s, i) => {
       const current = 'current' in s && s.current
@@ -49,7 +49,7 @@ const top = [...skills].reverse()
         if (!panel) return
         const title = panel.querySelector('[data-title]')
         const text = panel.querySelector('[data-text]')
-        if (title) title.textContent = `${b.dataset.name}, added ${b.dataset.year}`
+        if (title) title.textContent = `${b.dataset.name}, since ${b.dataset.year}`
         if (text) text.textContent = b.dataset.text ?? ''
       }),
     )
