@@ -44,7 +44,7 @@ export const skills = [
   {
     name: 'Product',
     year: 2016,
-    text: 'Purq, Vivial and &frankly. I built products for real customers, end to end.',
+    text: 'I built products for real customers, end to end.',
   },
   {
     name: 'Developer experience',

@@ -28,7 +28,7 @@ const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.d
 
     <div class="panel" data-skill-panel aria-live="polite">
       <strong data-title>
-        {current.name}, added {current.year}
+        {current.name}, since {current.year}
       </strong>
       <p data-text>{current.text}</p>
       <p class="hint">Tap a plate to read about it.</p>
