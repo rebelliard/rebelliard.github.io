@@ -138,7 +138,7 @@ export const jobs = [
     company: 'Simetrica Consulting',
     role: 'Oracle PL/SQL Developer',
     place: 'Dominican\u00A0Republic',
-    text: 'I built ASP.NET and PL/SQL apps for SaludCore, an information system for health and life insurance companies.',
+    text: 'I built ASP.NET and PL/SQL apps for health and life insurance companies.',
   },
 ]
 
