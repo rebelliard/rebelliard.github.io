@@ -42,9 +42,9 @@ export const skills = [
     text: 'AngularJS, then React and TypeScript. My core craft since 2012.',
   },
   {
-    name: 'Product',
+    name: 'Technical leadership',
     year: 2016,
-    text: 'I built products for real customers, end to end.',
+    text: 'I started leading the technical work on a product, alongside my main job. Since then, I have led projects and technical decisions.',
   },
   {
     name: 'Developer experience',
