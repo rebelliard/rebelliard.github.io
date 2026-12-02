@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro'
-import Years from '../components/Years.astro'
 import { jobs } from '../data/site'
 ---
 
@@ -11,9 +10,8 @@ import { jobs } from '../data/site'
   <section class="wrap page">
     <h1>Work</h1>
     <p class="lede">
-      I have shipped software for <Years /> years. I started in 2009 in the Dominican&nbsp;Republic,
-      with PL/SQL. In 2019 I moved to Stockholm, Sweden. Today I help engineering teams build with
-      AI.
+      My career has centered on one thing: helping teams ship good software. First with my own code,
+      then with tools for other engineers, and now with AI.
     </p>
     <ol class="jobs">
       {jobs.map((j, i) => (
