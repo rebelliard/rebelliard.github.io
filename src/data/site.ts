@@ -73,7 +73,7 @@ export const jobs = [
     end: 'now',
     company: 'Mentimeter',
     role: 'Staff Engineer',
-    place: 'Stockholm',
+    place: 'Sweden',
     text: 'I help engineering teams adopt AI. I build agentic workflows and internal tools, and I teach teams how to use them.',
   },
   {
@@ -81,7 +81,7 @@ export const jobs = [
     end: 'Mar 2026',
     company: 'Mentimeter',
     role: 'Senior Frontend Engineer',
-    place: 'Stockholm',
+    place: 'Sweden',
     text: 'I owned the editor that presenters use to make presentations. I helped build a new domain model for the whole product. This made new features faster to build.',
   },
   {
@@ -89,7 +89,7 @@ export const jobs = [
     end: 'Feb 2023',
     company: 'Epidemic Sound',
     role: 'Senior Full Stack Engineer',
-    place: 'Stockholm',
+    place: 'Sweden',
     text: 'I built business-critical features. I made other engineers faster with Storybook, NX workspaces, TypeScript migrations and faster CI pipelines.',
   },
   {
@@ -97,7 +97,7 @@ export const jobs = [
     end: 'Sep 2021',
     company: '&frankly',
     role: 'Senior Frontend Engineer',
-    place: 'Stockholm',
+    place: 'Sweden',
     text: 'I worked on the front end of an employee engagement product, with React and D3.',
   },
   {
