@@ -10,7 +10,7 @@ export const site = {
     'Staff Engineer in Stockholm. I help engineering teams build with AI, after many years of shipping software.',
   role: 'Staff Engineer at Mentimeter',
   location: 'Stockholm, Sweden',
-  origin: 'Originally from the Dominican\u00A0Republic',
+  origin: 'From the Dominican\u00A0Republic',
   /** Career start. The "years of shipping software" number is calculated from this date. */
   careerStart: '2009-01-01',
   links: [
