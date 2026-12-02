@@ -1,8 +1,13 @@
 ---
 /**
  * The homepage drawing: one isometric plate per skill, stacked by year, newest on top.
- * Plates are buttons. Selecting one fills the panel (rendered by the page) through the
- * `[data-skill-panel]` element. Without JavaScript the panel shows the current skill.
+ * Each plate is a button. Its description opens right under its name.
+ *
+ * Idle motion: while nobody has picked a plate, the plates open one at a time, top to
+ * bottom. Each stays open for its reading time (200 words a minute, plus 10%).
+ * Picking a plate stops the motion and keeps that plate open. Clicking or tapping outside
+ * the drawing starts the motion again. With reduced motion there is no idle motion.
+ * Without JavaScript every description is shown.
  */
 import { skills } from '../data/site'
 
@@ -14,14 +19,12 @@ const top = [...skills].reverse()
     {top.map((s, i) => {
       const current = 'current' in s && s.current
       return (
-        <li style={`z-index:${top.length - i};--i:${i}`}>
+        <li style={`z-index:${top.length - i}`} data-text={s.text}>
           <button
             type="button"
             class:list={['plate', { current }]}
-            aria-pressed={current ? 'true' : 'false'}
-            data-name={s.name}
-            data-year={s.year}
-            data-text={s.text}
+            aria-expanded="false"
+            aria-controls={`skill-${i}`}
           >
             <svg viewBox="0 0 200 112" aria-hidden="true" focusable="false">
               <polygon class="top" points="0,50 100,100 200,50 100,0" />
@@ -33,62 +36,73 @@ const top = [...skills].reverse()
               <span class="yr">{s.year}</span>
             </span>
           </button>
+          <div class="desc-wrap">
+            <p class="desc" id={`skill-${i}`}>
+              {s.text}
+            </p>
+          </div>
         </li>
       )
     })}
   </ol>
+  <p class="hint">Tap a plate to read about it.</p>
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>('.xv').forEach((root) => {
-    const panel = document.querySelector<HTMLElement>('[data-skill-panel]')
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button.plate')]
-    buttons.forEach((b) =>
-      b.addEventListener('click', () => {
-        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
-        if (!panel) return
-        const title = panel.querySelector('[data-title]')
-        const text = panel.querySelector('[data-text]')
-        if (title) title.textContent = `${b.dataset.name}, since ${b.dataset.year}`
-        if (text) text.textContent = b.dataset.text ?? ''
-      }),
-    )
+  // Reading time: 200 words a minute (a little below the adult average, for dyslexic
+  // readers), plus a 10% buffer.
+  const MS_PER_WORD = 60_000 / 200
+  const BUFFER = 1.1
+  const readMs = (text: string) =>
+    Math.max(2500, text.split(/\s+/).filter(Boolean).length * MS_PER_WORD) * BUFFER
 
-    // Idle hint: one plate at a time, top to bottom, one per second, in a loop.
-    // It is only visual: it does not select a plate or change the panel.
-    // It pauses when someone selects a plate, and starts again when they click or tap
-    // outside the drawing (the selected plate stays selected). Never runs with reduced motion.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const items = [...root.querySelectorAll<HTMLElement>('li')]
-    let i = -1
+  document.querySelectorAll<HTMLElement>('.xv').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLLIElement>('li')]
+    root.dataset.ready = ''
+
+    let openIndex = -1
+    const open = (index: number) => {
+      items.forEach((li, j) => {
+        const on = j === index
+        li.classList.toggle('open', on)
+        li.querySelector('button')?.setAttribute('aria-expanded', String(on))
+      })
+      openIndex = index
+    }
+
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
     let timer = 0
-    let stopped = false
+    let stopped = reduceMotion
     let visible = false
-    const step = () => {
-      items.forEach((li) => li.classList.remove('glint'))
-      i = (i + 1) % items.length
-      items[i].classList.add('glint')
+
+    const tick = () => {
+      const next = (openIndex + 1) % items.length
+      open(next)
+      items.forEach((li, j) => li.classList.toggle('glint', j === next))
+      timer = window.setTimeout(tick, readMs(items[next].dataset.text ?? ''))
     }
     const pause = () => {
-      clearInterval(timer)
+      clearTimeout(timer)
       timer = 0
       items.forEach((li) => li.classList.remove('glint'))
     }
     const play = () => {
-      if (stopped || timer) return
-      step()
-      timer = window.setInterval(step, 1000)
+      if (stopped || timer || !visible) return
+      tick()
     }
-    buttons.forEach((b) =>
-      b.addEventListener('click', () => {
+
+    items.forEach((li, j) =>
+      li.querySelector('button')?.addEventListener('click', () => {
         stopped = true
         pause()
+        // A second click on the open plate closes it.
+        open(openIndex === j && !timer ? -1 : j)
       }),
     )
     document.addEventListener('pointerdown', (e) => {
-      if (!stopped || root.contains(e.target as Node)) return
+      if (reduceMotion || !stopped || root.contains(e.target as Node)) return
       stopped = false
-      if (visible) play()
+      play()
     })
     // Run only while the drawing is on screen.
     new IntersectionObserver(
@@ -97,7 +111,7 @@ const top = [...skills].reverse()
         if (visible) play()
         else pause()
       },
-      { threshold: 0.4 },
+      { threshold: 0.3 },
     ).observe(root)
   })
 </script>
@@ -106,6 +120,7 @@ const top = [...skills].reverse()
   .xv {
     --pw: clamp(150px, 19vw, 230px);
     --gap: clamp(46px, 5vw, 58px);
+    --open-time: 0.45s;
     position: relative;
     padding-top: calc(var(--pw) * 0.25);
     padding-bottom: calc(var(--pw) * 0.25 + 16px);
@@ -126,7 +141,34 @@ const top = [...skills].reverse()
   }
   li {
     position: relative;
-    height: var(--gap);
+    display: grid;
+    /* Without JavaScript every description shows. */
+    grid-template-rows: var(--gap) 1fr;
+  }
+  .xv[data-ready] li {
+    grid-template-rows: var(--gap) 0fr;
+    transition: grid-template-rows var(--open-time) ease;
+  }
+  .xv[data-ready] li.open {
+    grid-template-rows: var(--gap) 1fr;
+  }
+  .desc-wrap {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .desc {
+    margin: 0 0 0 calc(var(--pw) + 26px);
+    padding: 2px 0 16px;
+    max-width: 24em;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .xv[data-ready] .desc {
+    opacity: 0;
+    transition: opacity var(--open-time) ease;
+  }
+  .xv[data-ready] li.open .desc {
+    opacity: 1;
   }
   .plate {
     all: unset;
@@ -134,7 +176,7 @@ const top = [...skills].reverse()
     display: flex;
     align-items: center;
     width: 100%;
-    height: 100%;
+    height: var(--gap);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
@@ -158,20 +200,10 @@ const top = [...skills].reverse()
       fill: #ff7259;
     }
   }
-  .plate:focus-visible svg {
-    transform: translateY(-4px);
-  }
-
-  /* Idle hint: the plate in turn lifts a little and brightens. Visual only. */
+  .plate:focus-visible svg,
   .glint svg {
     transform: translateY(-6px);
     transition-duration: 0.45s;
-  }
-  .glint .top {
-    fill: #4f80ee;
-  }
-  .glint .plate.current .top {
-    fill: #ff7a62;
   }
   polygon {
     stroke: #fff;
@@ -198,10 +230,10 @@ const top = [...skills].reverse()
   .plate.current .right {
     fill: #a83622;
   }
-  .plate[aria-pressed='true'] .top {
+  .plate[aria-expanded='true'] .top {
     stroke-width: 3.5;
   }
-  .plate[aria-pressed='true']:not(.current) .top {
+  .plate[aria-expanded='true']:not(.current) .top {
     fill: #7fa3fb;
   }
   .lab {
@@ -237,7 +269,7 @@ const top = [...skills].reverse()
     font-size: 1rem;
     color: var(--blue-mute);
   }
-  .plate[aria-pressed='true'] .nm {
+  .plate[aria-expanded='true'] .nm {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -249,7 +281,24 @@ const top = [...skills].reverse()
     outline-offset: 4px;
     border-radius: 2px;
   }
-  /* Phones: smaller plates and a tighter stack, so the whole drawing fits in the first screen. */
+  .hint {
+    display: none;
+    margin: 8px 0 0;
+    font-size: 0.9375rem;
+    color: var(--blue-mute);
+  }
+  /* Only touch users with reduced motion see no idle motion, so they get the text hint. */
+  @media (hover: none) and (prefers-reduced-motion: reduce) {
+    .hint {
+      display: block;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xv {
+      --open-time: 0s;
+    }
+  }
+  /* Phones: smaller plates and a tighter stack. */
   @media (max-width: 480px) {
     .xv {
       --pw: 120px;
