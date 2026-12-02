@@ -20,7 +20,14 @@ const icons: Record<string, string> = {
             <path d={icons[l.label]} />
           </svg>
         )}
-        <span>{l.label}</span>
+        {l.label === 'X' ? (
+          <span>
+            <s aria-hidden="true">Twitter</s> <span class="t">X</span>
+            <span class="visually-hidden">, formerly Twitter</span>
+          </span>
+        ) : (
+          <span class="t">{l.label}</span>
+        )}
       </a>
     </li>
   ))}
@@ -46,5 +53,21 @@ const icons: Record<string, string> = {
     height: 18px;
     flex: none;
     fill: currentColor;
+  }
+  a {
+    text-decoration: none;
+  }
+  .t {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  a:hover .t {
+    text-decoration-thickness: 2px;
+  }
+  s {
+    opacity: 0.7;
+    text-decoration-thickness: 2px;
+    margin-right: 2px;
   }
 </style>
