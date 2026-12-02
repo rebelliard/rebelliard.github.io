@@ -23,7 +23,7 @@ const top = [...skills].reverse()
           <button
             type="button"
             class:list={['plate', { current }]}
-            aria-expanded="false"
+            aria-expanded="true"
             aria-controls={`skill-${i}`}
           >
             <svg viewBox="0 0 200 112" aria-hidden="true" focusable="false">
@@ -50,14 +50,20 @@ const top = [...skills].reverse()
 
 <script>
   // Reading time: 200 words a minute (a little below the adult average, for dyslexic
-  // readers), plus a 10% buffer.
+  // readers), plus a 10% buffer. The current plate (Teams + AI) opens first and is
+  // the one people care most about, so it stays open 1.5 times as long.
   const MS_PER_WORD = 60_000 / 200
   const BUFFER = 1.1
-  const readMs = (text: string) =>
-    Math.max(2500, text.split(/\s+/).filter(Boolean).length * MS_PER_WORD) * BUFFER
+  const CURRENT_FACTOR = 1.5
+  const readMs = (li: HTMLElement) => {
+    const words = (li.dataset.text ?? '').split(/\s+/).filter(Boolean).length
+    const ms = Math.max(2500, words * MS_PER_WORD) * BUFFER
+    return li.querySelector('.plate.current') ? ms * CURRENT_FACTOR : ms
+  }
 
   document.querySelectorAll<HTMLElement>('.xv').forEach((root) => {
     const items = [...root.querySelectorAll<HTMLLIElement>('li')]
+    const buttons = items.map((li) => li.querySelector('button') as HTMLButtonElement)
     root.dataset.ready = ''
 
     let openIndex = -1
@@ -65,21 +71,39 @@ const top = [...skills].reverse()
       items.forEach((li, j) => {
         const on = j === index
         li.classList.toggle('open', on)
-        li.querySelector('button')?.setAttribute('aria-expanded', String(on))
+        buttons[j].setAttribute('aria-expanded', String(on))
       })
       openIndex = index
     }
+    open(-1)
+
+    // Reserve room for the tallest description, so the content below never jumps.
+    const reserve = () => {
+      root.style.minHeight = ''
+      const cs = getComputedStyle(root)
+      const rows = buttons.reduce((sum, b) => sum + b.offsetHeight, 0)
+      const tallest = Math.max(
+        ...items.map((li) => (li.querySelector('.desc') as HTMLElement).offsetHeight),
+      )
+      const hint = root.querySelector<HTMLElement>('.hint')?.offsetHeight ?? 0
+      root.style.minHeight = `${parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + rows + tallest + hint}px`
+    }
+    reserve()
+    addEventListener('resize', reserve)
+    document.fonts?.ready.then(reserve)
 
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
     let timer = 0
-    let stopped = reduceMotion
+    let picked = false // a visitor chose a plate; the cycle waits for a click outside
     let visible = false
+    let focused = false
 
+    const canRun = () => !reduceMotion && !picked && visible && !focused
     const tick = () => {
       const next = (openIndex + 1) % items.length
       open(next)
       items.forEach((li, j) => li.classList.toggle('glint', j === next))
-      timer = window.setTimeout(tick, readMs(items[next].dataset.text ?? ''))
+      timer = window.setTimeout(tick, readMs(items[next]))
     }
     const pause = () => {
       clearTimeout(timer)
@@ -87,21 +111,36 @@ const top = [...skills].reverse()
       items.forEach((li) => li.classList.remove('glint'))
     }
     const play = () => {
-      if (stopped || timer || !visible) return
-      tick()
+      if (timer || !canRun()) return
+      if (openIndex < 0) return tick()
+      // Resuming: give the open plate its full reading time before moving on.
+      items[openIndex].classList.add('glint')
+      timer = window.setTimeout(tick, readMs(items[openIndex]))
     }
 
-    items.forEach((li, j) =>
-      li.querySelector('button')?.addEventListener('click', () => {
-        stopped = true
+    buttons.forEach((b, j) =>
+      b.addEventListener('click', () => {
+        picked = true
         pause()
-        // A second click on the open plate closes it.
-        open(openIndex === j && !timer ? -1 : j)
+        // Clicking the open plate collapses it, whether the visitor or the cycle opened it.
+        open(openIndex === j ? -1 : j)
       }),
     )
-    document.addEventListener('pointerdown', (e) => {
-      if (reduceMotion || !stopped || root.contains(e.target as Node)) return
-      stopped = false
+    // Resume on a click or tap outside the drawing. A scroll gesture is not a click.
+    document.addEventListener('click', (e) => {
+      if (!picked || root.contains(e.target as Node)) return
+      picked = false
+      play()
+    })
+    // Hold still while keyboard focus is in the drawing, so screen readers are not
+    // told about plates opening by themselves.
+    root.addEventListener('focusin', () => {
+      focused = true
+      pause()
+    })
+    root.addEventListener('focusout', (e) => {
+      if (root.contains(e.relatedTarget as Node)) return
+      focused = false
       play()
     })
     // Run only while the drawing is on screen.
@@ -165,10 +204,14 @@ const top = [...skills].reverse()
   }
   .xv[data-ready] .desc {
     opacity: 0;
-    transition: opacity var(--open-time) ease;
+    visibility: hidden;
+    transition:
+      opacity var(--open-time) ease,
+      visibility var(--open-time);
   }
   .xv[data-ready] li.open .desc {
     opacity: 1;
+    visibility: visible;
   }
   .plate {
     all: unset;
@@ -289,7 +332,7 @@ const top = [...skills].reverse()
   }
   /* Only touch users with reduced motion see no idle motion, so they get the text hint. */
   @media (hover: none) and (prefers-reduced-motion: reduce) {
-    .hint {
+    .xv[data-ready] .hint {
       display: block;
     }
   }

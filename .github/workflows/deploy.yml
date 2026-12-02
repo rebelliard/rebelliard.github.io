@@ -33,6 +33,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - id: tip
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - run: npm ci
       - run: npm run check
       - run: npm run build
@@ -42,4 +44,4 @@ jobs:
           publish_dir: ./dist
           publish_branch: master
           force_orphan: true
-          commit_message: 'deploy: ${{ github.sha }}'
+          commit_message: 'deploy: ${{ steps.tip.outputs.sha }}'
