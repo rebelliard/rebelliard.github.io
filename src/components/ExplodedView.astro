@@ -55,9 +55,9 @@ const top = [...skills].reverse()
   const MS_PER_WORD = 60_000 / 200
   const BUFFER = 1.1
   const CURRENT_FACTOR = 1.5
+  const wordsIn = (text: string) => text.split(/\s+/).filter(Boolean).length
   const readMs = (li: HTMLElement) => {
-    const words = (li.dataset.text ?? '').split(/\s+/).filter(Boolean).length
-    const ms = Math.max(2500, words * MS_PER_WORD) * BUFFER
+    const ms = Math.max(2500, wordsIn(li.dataset.text ?? '') * MS_PER_WORD) * BUFFER
     return li.querySelector('.plate.current') ? ms * CURRENT_FACTOR : ms
   }
 
@@ -107,6 +107,7 @@ const top = [...skills].reverse()
       const r = el.getBoundingClientRect()
       return r.bottom > 0 && r.top < innerHeight
     }
+    let firstOpen = true
     const tick = () => {
       // Cycle only through plates that are on screen, so nothing opens out of sight.
       const onScreen = items.map((_, k) => k).filter((k) => inView(buttons[k]))
@@ -114,7 +115,17 @@ const top = [...skills].reverse()
       const next = pool.find((k) => k > openIndex) ?? pool[0]
       open(next)
       items.forEach((li, j) => li.classList.toggle('glint', j === next))
-      timer = window.setTimeout(tick, readMs(items[next]))
+      // On a fresh load, people read the page heading first, so the first plate also
+      // gets the heading's reading time (only if the heading is on screen).
+      let extra = 0
+      if (firstOpen) {
+        firstOpen = false
+        const h1 = document.querySelector('h1')
+        const r = h1?.getBoundingClientRect()
+        if (h1 && r && r.bottom > 0 && r.top < innerHeight)
+          extra = wordsIn(h1.textContent ?? '') * MS_PER_WORD * BUFFER
+      }
+      timer = window.setTimeout(tick, readMs(items[next]) + extra)
     }
     const pause = () => {
       clearTimeout(timer)
