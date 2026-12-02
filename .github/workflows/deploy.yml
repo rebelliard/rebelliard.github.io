@@ -23,7 +23,12 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      # Always build the latest develop, not the commit that triggered the run.
+      # GitHub sometimes delivers push events late; building the event's commit
+      # would then publish an older site over a newer one.
       - uses: actions/checkout@v5
+        with:
+          ref: develop
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
