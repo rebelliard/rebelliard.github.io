@@ -20,9 +20,6 @@ export const site = {
   ],
 }
 
-export const intro =
-  'I build agentic workflows and internal tools, and I teach engineering teams how to use them well.'
-
 /** "What I believe" lines under the drawing. */
 export const beliefs = [
   'A small team can now build what once needed a large one. The hard part is choosing what is worth building.',

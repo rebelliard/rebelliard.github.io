@@ -6,7 +6,7 @@ import Years from '../components/Years.astro'
 import ExplodedView from '../components/ExplodedView.astro'
 import SocialLinks from '../components/SocialLinks.astro'
 import portrait from '../assets/portrait.png'
-import { beliefs, intro, site, skills } from '../data/site'
+import { beliefs, site, skills } from '../data/site'
 
 const current = skills.find((s) => 'current' in s && s.current) ?? skills[skills.length - 1]
 const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.data.draft))
@@ -20,7 +20,6 @@ const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.d
       <h1>
         <Years /> years of shipping software. Now I help engineering teams build with AI.
       </h1>
-      <p class="intro">{intro}</p>
     </div>
 
     <div class="fig">
@@ -105,14 +104,8 @@ const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.d
     font-weight: 700;
     font-size: clamp(2rem, 3.6vw, 3rem);
     line-height: 1.06;
-    margin: 0 0 18px;
+    margin: 0 0 28px;
     max-width: 20ch;
-  }
-  .intro {
-    font-size: 1.25rem;
-    line-height: 1.5;
-    max-width: 30em;
-    margin: 0 0 24px;
   }
 
   .panel {
