@@ -29,7 +29,7 @@ export const beliefs = [
   'The best agent workflows teach themselves. Each mistake becomes a lesson the system remembers, with no one writing it down.',
   'Human review is limited. Spend it on the changes that could hurt customers.',
   'A shipped feature is not a solved problem. I want to see it work for real users before I call it done.',
-  'Teams learn AI best by using it on their own real work, with someone close by to help.',
+  'A team that learns together goes further than a few AI stars working alone. When one person finds a better way, it becomes everyone’s way.',
 ]
 
 /** Plates in the exploded view. Oldest first. The item with `current: true` is drawn in red. */
