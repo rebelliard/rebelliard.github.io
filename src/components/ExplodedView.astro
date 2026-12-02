@@ -99,8 +99,16 @@ const top = [...skills].reverse()
     let focused = false
 
     const canRun = () => !reduceMotion && !picked && visible && !focused
+    // A plate counts as visible once any of its name row is on screen.
+    const inView = (el: Element) => {
+      const r = el.getBoundingClientRect()
+      return r.bottom > 0 && r.top < innerHeight
+    }
     const tick = () => {
-      const next = (openIndex + 1) % items.length
+      // Cycle only through plates that are on screen, so nothing opens out of sight.
+      const onScreen = items.map((_, k) => k).filter((k) => inView(buttons[k]))
+      const pool = onScreen.length ? onScreen : items.map((_, k) => k)
+      const next = pool.find((k) => k > openIndex) ?? pool[0]
       open(next)
       items.forEach((li, j) => li.classList.toggle('glint', j === next))
       timer = window.setTimeout(tick, readMs(items[next]))
@@ -149,11 +157,6 @@ const top = [...skills].reverse()
     // and a picked plate stays picked. The switch is instant and keeps the new plate
     // where it was on screen, so nothing slides under the reader's finger.
     let lock = 0
-    // A plate counts as visible once any of its name row is on screen.
-    const inView = (el: Element) => {
-      const r = el.getBoundingClientRect()
-      return r.bottom > 0 && r.top < innerHeight
-    }
     const follow = () => {
       if (openIndex < 0 || Date.now() < lock) return
       const r = items[openIndex].getBoundingClientRect()
