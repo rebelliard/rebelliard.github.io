@@ -1,0 +1,256 @@
+---
+/**
+ * The homepage drawing: one isometric plate per skill, stacked by year, newest on top.
+ * Plates are buttons. Selecting one fills the panel (rendered by the page) through the
+ * `[data-skill-panel]` element. Without JavaScript the panel shows the current skill.
+ */
+import { skills } from '../data/site'
+
+const top = [...skills].reverse()
+---
+
+<div class="xv" role="group" aria-label="My skills, stacked by the year I added them">
+  <ol>
+    {top.map((s, i) => {
+      const current = 'current' in s && s.current
+      return (
+        <li style={`z-index:${top.length - i};--i:${i}`}>
+          <button
+            type="button"
+            class:list={['plate', { current }]}
+            aria-pressed={current ? 'true' : 'false'}
+            data-name={s.name}
+            data-year={s.year}
+            data-text={s.text}
+          >
+            <svg viewBox="0 0 200 112" aria-hidden="true" focusable="false">
+              <polygon class="top" points="0,50 100,100 200,50 100,0" />
+              <polygon class="left" points="0,50 100,100 100,112 0,62" />
+              <polygon class="right" points="100,100 200,50 200,62 100,112" />
+            </svg>
+            <span class="lab">
+              <span class="nm">{s.name}</span>
+              <span class="yr">{s.year}</span>
+            </span>
+          </button>
+        </li>
+      )
+    })}
+  </ol>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.xv').forEach((root) => {
+    const panel = document.querySelector<HTMLElement>('[data-skill-panel]')
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button.plate')]
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+        if (!panel) return
+        const title = panel.querySelector('[data-title]')
+        const text = panel.querySelector('[data-text]')
+        if (title) title.textContent = `${b.dataset.name}, added ${b.dataset.year}`
+        if (text) text.textContent = b.dataset.text ?? ''
+      }),
+    )
+
+    // Hint that plates are clickable: one gentle wave, top to bottom, at most twice.
+    // It stops for good on the first hover, tap or focus, and never runs with reduced motion.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let done = false
+    const timers: number[] = []
+    const stop = () => {
+      done = true
+      timers.forEach(clearTimeout)
+      root.classList.remove('wave')
+    }
+    ;['pointerenter', 'pointerdown', 'focusin'].forEach((e) =>
+      root.addEventListener(e, stop, { once: true }),
+    )
+    const wave = () => {
+      if (done) return
+      root.classList.remove('wave')
+      void root.offsetWidth
+      root.classList.add('wave')
+      timers.push(window.setTimeout(() => root.classList.remove('wave'), 2200))
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        io.disconnect()
+        timers.push(window.setTimeout(wave, 1000), window.setTimeout(wave, 9000))
+      },
+      { threshold: 0.6 },
+    )
+    io.observe(root)
+  })
+</script>
+
+<style>
+  .xv {
+    --pw: clamp(150px, 19vw, 230px);
+    --gap: clamp(46px, 5vw, 58px);
+    position: relative;
+    padding-top: calc(var(--pw) * 0.25);
+    padding-bottom: calc(var(--pw) * 0.25 + 16px);
+  }
+  .xv::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--pw) / 2);
+    top: 0;
+    bottom: 0;
+    border-left: 1px dashed var(--blue-mute);
+    opacity: 0.55;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    position: relative;
+    height: var(--gap);
+  }
+  .plate {
+    all: unset;
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+  svg {
+    position: absolute;
+    left: 0;
+    top: calc(var(--gap) / 2 - var(--pw) / 4);
+    width: var(--pw);
+    height: auto;
+    overflow: visible;
+    transition: transform 0.25s ease;
+  }
+  .plate:hover svg,
+  .plate:focus-visible svg {
+    transform: translateY(-4px);
+  }
+  .top {
+    transition: fill 0.25s ease;
+  }
+
+  /* The idle hint: a lift and a slight brighten, staggered top to bottom. */
+  .wave svg {
+    animation: lift 0.9s ease-in-out calc(var(--i) * 0.14s) both;
+  }
+  .wave .top {
+    animation: glow 0.9s ease-in-out calc(var(--i) * 0.14s) both;
+  }
+  .wave .current .top {
+    animation-name: glow-red;
+  }
+  @keyframes lift {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    45% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes glow {
+    45% {
+      fill: #4f80ee;
+    }
+  }
+  @keyframes glow-red {
+    45% {
+      fill: #ff7a62;
+    }
+  }
+  polygon {
+    stroke: #fff;
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
+  }
+  .top {
+    fill: #2a5fd6;
+  }
+  .left {
+    fill: var(--blue-deep);
+  }
+  .right {
+    fill: #0f3288;
+  }
+  .plate.current .top {
+    fill: var(--red);
+  }
+  .plate.current .left {
+    fill: #c8432b;
+  }
+  .plate.current .right {
+    fill: #a83622;
+  }
+  .plate:hover .top {
+    fill: #4a7aea;
+  }
+  .plate.current:hover .top {
+    fill: #ff7259;
+  }
+  .plate[aria-pressed='true'] .top {
+    stroke-width: 3.5;
+  }
+  .plate[aria-pressed='true']:not(.current) .top {
+    fill: #7fa3fb;
+  }
+  .lab {
+    position: relative;
+    margin-left: calc(var(--pw) + 26px);
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .lab::before {
+    content: '';
+    position: absolute;
+    right: calc(100% + 4px);
+    top: 0.62em;
+    width: 22px;
+    border-top: 1px solid #fff;
+  }
+  .lab::after {
+    content: '';
+    position: absolute;
+    right: calc(100% + 22px);
+    top: calc(0.62em - 3px);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .nm {
+    font-weight: 700;
+    font-size: 1.0625rem;
+  }
+  .yr {
+    font-size: 1rem;
+    color: var(--blue-mute);
+  }
+  .plate[aria-pressed='true'] .nm {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .plate:focus-visible {
+    outline: none;
+  }
+  .plate:focus-visible .lab {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  @media (max-width: 480px) {
+    .xv {
+      --gap: 66px;
+    }
+  }
+</style>

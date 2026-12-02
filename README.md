@@ -1,54 +1,42 @@
-<p align="center">
-  <a href="https://www.gatsbyjs.com/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts">
-    <img alt="Gatsby" src="https://www.gatsbyjs.com/Gatsby-Monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby minimal TypeScript starter
-</h1>
+# rafael.do
 
-## 🚀 Quick start
+Personal site of Rafael Belliard. Built with [Astro](https://astro.build) and MDX.
 
-1.  **Create a Gatsby site.**
+## Commands
 
-    Use the Gatsby CLI to create a new site, specifying the minimal TypeScript starter.
+| Command           | What it does                                        |
+| ----------------- | --------------------------------------------------- |
+| `npm install`     | Install dependencies (Node 22).                     |
+| `npm run dev`     | Local dev server at `localhost:4321`. Shows drafts. |
+| `npm run build`   | Build the static site to `dist/`.                   |
+| `npm run preview` | Serve the built site.                               |
+| `npm run check`   | Type-check `.astro` and `.ts` files.                |
 
-    ```shell
-    # create a new Gatsby site using the minimal TypeScript starter
-    npm init gatsby
-    ```
+## Where things are
 
-2.  **Start developing.**
+- `src/data/site.ts`: all homepage, /work and footer copy. Skills (the plates), roles, beliefs, links.
+- `src/content/writing/`: essays as `.md` or `.mdx`. Front matter: `title`, `description`, `date`, `tldr` (1 to 5 short points), `draft`.
+- `src/components/ExplodedView.astro`: the homepage drawing.
 
-    Navigate into your new site’s directory and start it up.
+## Writing an essay
 
-    ```shell
-    cd my-gatsby-site/
-    npm run develop
-    ```
+1. Add `src/content/writing/my-slug.mdx`.
+2. Set `draft: true` while you write. Drafts show in `npm run dev` only.
+3. Use `##` headings that state the point. They become the "In this essay" list.
+4. Set `draft: false` and push. "Writing" appears in the nav once one essay is published.
 
-3.  **Open the code and start customizing!**
+The sample essay `teams-learn-ai.mdx` is a draft that shows the layout. Delete it when you publish a real one.
 
-    Your site is now running at http://localhost:8000!
+## Copy and reading rules
 
-    Edit `src/pages/index.tsx` to see your site update in real-time!
+- Site copy follows ASD-STE100 style: short sentences, active voice, one word for one meaning.
+- Reading text uses Atkinson Hyperlegible at 18px or more, line height 1.6+, left aligned, bold for emphasis (no italics).
+- No motion runs by itself, except one bounded hint on the drawing. It stops after the first interaction and never runs with reduced motion.
 
-4.  **Learn more**
+## Years of experience
 
-    - [Documentation](https://www.gatsbyjs.com/docs/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
+The "N years of shipping software" number comes from `careerStart` in `src/data/site.ts`. The build writes it, and a small inline script updates it in the browser. The deploy workflow also rebuilds every 2 January. GitHub turns off scheduled workflows after 60 days without repository activity, so that run may not happen. The browser script still shows the right number to visitors with JavaScript, and you can run the workflow by hand from the Actions tab.
 
-    - [Tutorials](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
+## Deploy
 
-    - [Guides](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-
-    - [API Reference](https://www.gatsbyjs.com/docs/api-reference/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-
-    - [Plugin Library](https://www.gatsbyjs.com/plugins?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-
-    - [Cheat Sheet](https://www.gatsbyjs.com/docs/cheat-sheet/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-
-## 🚀 Quick start (Gatsby Cloud)
-
-Deploy this starter with one click on [Gatsby Cloud](https://www.gatsbyjs.com/cloud/):
-
-[<img src="https://www.gatsbyjs.com/deploynow.svg" alt="Deploy to Gatsby Cloud">](https://www.gatsbyjs.com/dashboard/deploynow?url=https://github.com/gatsbyjs/gatsby-starter-minimal-ts)
+`.github/workflows/deploy.yml` builds on every push to `develop` and publishes `dist/` to the `master` branch, which GitHub Pages serves at rafael.do.

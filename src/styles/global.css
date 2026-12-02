@@ -1,0 +1,150 @@
+/*
+ * Reading rules (dyslexia and ADHD friendly):
+ * body text 18px+, line height 1.6, lines under ~65 characters, left aligned,
+ * bold for emphasis (no italics), tinted grounds (no pure black on pure white),
+ * no motion that starts by itself.
+ */
+:root {
+  --blue: #1849c4;
+  --blue-deep: #123a9e;
+  --blue-line: rgba(255, 255, 255, 0.55);
+  --blue-mute: #d6e2ff;
+  --red: #ff5a3c;
+  --paper: #f6f7fb;
+  --paper-ink: #13245a;
+  --paper-mute: #3d4c7a;
+  --paper-line: #cdd5ee;
+  --paper-card: #ffffff;
+  --font-text: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --gutter: max(5vw, 16px);
+  --measure: 33rem;
+  --text-size: 1.125rem;
+  --leading: 1.65;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1730;
+    --paper-ink: #e6ebfa;
+    --paper-mute: #aab6dc;
+    --paper-line: #2a3766;
+    --paper-card: #16214a;
+  }
+}
+
+/* Reading settings, set by the "Aa" control on essays. */
+:root[data-text='large'] {
+  --text-size: 1.3rem;
+}
+:root[data-text='larger'] {
+  --text-size: 1.5rem;
+}
+:root[data-spacing='wide'] {
+  --leading: 1.95;
+}
+:root[data-spacing='wide'] .prose p,
+:root[data-spacing='wide'] .prose li {
+  word-spacing: 0.12em;
+  letter-spacing: 0.02em;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 400 1.125rem/1.6 var(--font-text);
+  overflow-x: clip;
+}
+
+body.blueprint {
+  background-color: var(--blue);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: #fff;
+}
+
+body.paper {
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-stretch: 110%;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  z-index: 10;
+  background: #fff;
+  color: #13245a;
+  padding: 8px 12px;
+}
+.skip:focus {
+  left: 8px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

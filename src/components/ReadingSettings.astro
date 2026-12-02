@@ -1,0 +1,131 @@
+---
+/**
+ * "Aa" control for essays: text size and line spacing.
+ * The choice is saved on this device. Base.astro applies it before the page paints.
+ */
+---
+
+<details class="rs">
+  <summary>
+    <span aria-hidden="true">Aa</span> Reading settings
+  </summary>
+  <div class="rs-body">
+    <fieldset>
+      <legend>Text size</legend>
+      <label>
+        <input type="radio" name="rs-text" value="" /> Default
+      </label>
+      <label>
+        <input type="radio" name="rs-text" value="large" /> Large
+      </label>
+      <label>
+        <input type="radio" name="rs-text" value="larger" /> Larger
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Spacing</legend>
+      <label>
+        <input type="radio" name="rs-spacing" value="" /> Default
+      </label>
+      <label>
+        <input type="radio" name="rs-spacing" value="wide" /> Wide
+      </label>
+    </fieldset>
+  </div>
+</details>
+
+<script>
+  const html = document.documentElement
+  const read = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem('reading') || '{}')
+      return v && typeof v === 'object' ? v : {}
+    } catch {
+      return {}
+    }
+  }
+  const state: { text?: string; spacing?: string } = read()
+  const sync = () => {
+    document.querySelectorAll<HTMLInputElement>('.rs input').forEach((i) => {
+      const key = i.name === 'rs-text' ? 'text' : 'spacing'
+      i.checked = (state[key] ?? '') === i.value
+    })
+  }
+  sync()
+  document.querySelectorAll<HTMLInputElement>('.rs input').forEach((i) =>
+    i.addEventListener('change', () => {
+      const key = i.name === 'rs-text' ? 'text' : 'spacing'
+      if (i.value) {
+        state[key] = i.value
+        html.dataset[key] = i.value
+      } else {
+        delete state[key]
+        delete html.dataset[key]
+      }
+      try {
+        localStorage.setItem('reading', JSON.stringify(state))
+      } catch {}
+    }),
+  )
+</script>
+
+<style>
+  .rs {
+    font-size: 1rem;
+    margin: 0 0 20px;
+  }
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: 1.5px solid var(--paper-line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary span {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  .rs-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin-top: 10px;
+    background: var(--paper-card);
+    border: 1.5px solid var(--paper-line);
+    border-radius: 12px;
+    padding: 14px 18px;
+    max-width: var(--measure);
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  legend {
+    font-weight: 700;
+    padding: 0;
+    margin-bottom: 4px;
+    width: 100%;
+  }
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--blue);
+  }
+</style>

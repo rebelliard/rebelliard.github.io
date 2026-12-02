@@ -1,0 +1,249 @@
+---
+import { Image } from 'astro:assets'
+import { getCollection } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import Years from '../components/Years.astro'
+import ExplodedView from '../components/ExplodedView.astro'
+import SocialLinks from '../components/SocialLinks.astro'
+import portrait from '../assets/portrait.png'
+import { beliefs, intro, site, skills } from '../data/site'
+
+const current = skills.find((s) => 'current' in s && s.current) ?? skills[skills.length - 1]
+const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3)
+---
+
+<Base>
+  <section class="hero wrap">
+    <div class="head">
+      <h1>
+        <Years /> years of shipping software. Now I help engineering teams build with AI.
+      </h1>
+      <p class="intro">{intro}</p>
+    </div>
+
+    <div class="fig">
+      <ExplodedView />
+    </div>
+
+    <div class="panel" data-skill-panel aria-live="polite">
+      <strong data-title>
+        {current.name}, added {current.year}
+      </strong>
+      <p data-text>{current.text}</p>
+      <p class="hint">Tap a plate to read about it.</p>
+    </div>
+
+    <div class="card">
+      <Image
+        src={portrait}
+        alt="Illustrated portrait of Rafael Belliard"
+        width={176}
+        height={176}
+      />
+      <div>
+        <strong>{site.role}</strong>
+        <span>In {site.location}</span>
+        <span class="sub">{site.origin}</span>
+      </div>
+      <div class="links">
+        <SocialLinks />
+      </div>
+    </div>
+  </section>
+
+  <section class="beliefs wrap" aria-labelledby="beliefs-h">
+    <h2 id="beliefs-h">What I believe</h2>
+    <ol>
+      {beliefs.map((b) => (
+        <li>{b}</li>
+      ))}
+    </ol>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="latest wrap" aria-labelledby="latest-h">
+      <h2 id="latest-h">Latest writing</h2>
+      <ul>
+        {posts.map((p) => (
+          <li>
+            <a href={`/writing/${p.id}/`}>{p.data.title}</a>
+            <span>{p.data.description}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas: 'head fig' 'panel fig' 'card fig';
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(24px, 4vw, 64px);
+    align-items: start;
+    padding-block: clamp(24px, 5vw, 56px) 24px;
+  }
+  .head {
+    grid-area: head;
+  }
+  .fig {
+    grid-area: fig;
+    padding-top: 8px;
+  }
+  .panel {
+    grid-area: panel;
+  }
+  .card {
+    grid-area: card;
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 1.06;
+    margin: 0 0 18px;
+    max-width: 20ch;
+  }
+  .intro {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    max-width: 30em;
+    margin: 0 0 24px;
+  }
+
+  .panel {
+    border-left: 4px solid var(--red);
+    padding: 2px 0 2px 14px;
+    margin-bottom: 24px;
+    min-height: 5.5em;
+  }
+  .panel strong {
+    display: block;
+    font-size: 1.125rem;
+  }
+  .panel p {
+    margin: 2px 0 0;
+    max-width: 32em;
+  }
+  .hint {
+    display: none;
+    font-size: 0.9375rem;
+    color: var(--blue-mute);
+    margin-top: 8px !important;
+  }
+  @media (hover: none) {
+    .hint {
+      display: block;
+    }
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 16px;
+    border-top: 1.5px solid var(--blue-line);
+    padding-top: 16px;
+  }
+  .card img {
+    width: 88px;
+    height: 88px;
+    border-radius: 10px;
+    border: 1.5px solid #fff;
+  }
+  .card strong {
+    display: block;
+    font-size: 1.0625rem;
+  }
+  .card span {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .card .sub {
+    color: var(--blue-mute);
+  }
+  .card .links {
+    grid-column: 2;
+    margin-top: -6px;
+  }
+
+  .beliefs,
+  .latest {
+    padding-block: clamp(32px, 5vw, 56px) 0;
+  }
+  h2 {
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+    margin: 0 0 20px;
+  }
+  .beliefs ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(24px, 4vw, 64px);
+  }
+  .beliefs li {
+    font-size: 1.25rem;
+    line-height: 1.45;
+    padding: 16px 0 16px 28px;
+    border-top: 1.5px solid var(--blue-line);
+    position: relative;
+  }
+  .beliefs li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 26px;
+    width: 12px;
+    height: 12px;
+    background: var(--red);
+    transform: rotate(45deg) scaleY(0.75);
+  }
+  .latest ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .latest li {
+    border-top: 1.5px solid var(--blue-line);
+    padding: 14px 0;
+  }
+  .latest a {
+    font-weight: 700;
+    font-size: 1.25rem;
+    display: block;
+  }
+  .latest span {
+    color: var(--blue-mute);
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'head' 'fig' 'panel' 'card';
+      grid-template-rows: none;
+    }
+    .fig {
+      margin-bottom: 12px;
+    }
+    .beliefs ol {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .card {
+      grid-template-columns: 72px minmax(0, 1fr);
+    }
+    .card .links {
+      grid-column: 1 / -1;
+      margin-top: -4px;
+    }
+    .card img {
+      width: 72px;
+      height: 72px;
+    }
+  }
+</style>

@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro'
+import Years from '../components/Years.astro'
+import { jobs } from '../data/site'
+---
+
+<Base
+  title="Work"
+  description="Roles and work since 2009, from the Dominican Republic to Stockholm."
+>
+  <section class="wrap page">
+    <h1>Work</h1>
+    <p class="lede">
+      I have shipped software for <Years /> years. I started in 2009 in the Dominican&nbsp;Republic,
+      with PL/SQL. In 2019 I moved to Stockholm, Sweden. Today I help engineering teams build with
+      AI.
+    </p>
+    <ol class="jobs">
+      {jobs.map((j, i) => (
+        <li>
+          <div class="when">
+            <span class="y">{j.start.slice(-4)}</span>
+            <span class="range">
+              {j.start} to {j.end}
+            </span>
+          </div>
+          <div>
+            {i === 0 && <span class="now">Now</span>}
+            <h2>
+              {j.role}, {j.company}
+            </h2>
+            <p class="place">{j.place}</p>
+            <p>{j.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-block: clamp(24px, 5vw, 56px) 0;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    margin: 0 0 16px;
+  }
+  .lede {
+    font-size: 1.25rem;
+    line-height: 1.55;
+    max-width: 34rem;
+    margin: 0 0 36px;
+  }
+  .jobs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 60rem;
+  }
+  .jobs li {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 8px 32px;
+    border-top: 1.5px solid var(--blue-line);
+    padding: 20px 0;
+  }
+  .y {
+    display: block;
+    font-family: var(--font-display);
+    font-stretch: 110%;
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+  .range {
+    display: block;
+    font-size: 1rem;
+    color: var(--blue-mute);
+  }
+  h2 {
+    font-size: 1.3rem;
+    margin: 0 0 2px;
+    font-family: var(--font-text);
+    letter-spacing: 0;
+  }
+  .place {
+    color: var(--blue-mute);
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+  .jobs p {
+    margin: 0;
+    max-width: 30rem;
+  }
+  .jobs p + p {
+    margin-top: 4px;
+  }
+  .now {
+    display: inline-block;
+    background: var(--red);
+    color: #1a1a1a;
+    font-weight: 700;
+    font-size: 0.875rem;
+    border-radius: 4px;
+    padding: 0 6px;
+    margin-bottom: 6px;
+  }
+  @media (max-width: 640px) {
+    .jobs li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .when {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  }
+</style>

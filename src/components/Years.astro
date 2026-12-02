@@ -1,0 +1,9 @@
+---
+/**
+ * Years since the career start. The build writes the number, and a small script
+ * in the layout recalculates it in the browser, so it stays current without a deploy.
+ */
+import { yearsSince } from '../data/site'
+---
+
+<span data-years>{yearsSince()}</span>
