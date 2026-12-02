@@ -128,7 +128,8 @@ const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.d
     color: var(--blue-mute);
     margin-top: 8px !important;
   }
-  @media (hover: none) {
+  /* The idle motion is the hint. Only touch users with reduced motion, who see no motion, get the text. */
+  @media (hover: none) and (prefers-reduced-motion: reduce) {
     .hint {
       display: block;
     }
