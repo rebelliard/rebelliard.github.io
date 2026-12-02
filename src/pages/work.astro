@@ -25,7 +25,9 @@ import { jobs } from '../data/site'
           <div>
             {i === 0 && <span class="now">Now</span>}
             <h2>
-              {j.role}, {j.company}
+              {j.role}
+              <span class="visually-hidden">, </span>
+              <span class="co">{j.company}</span>
             </h2>
             <p class="place">{j.place}</p>
             <p>{j.text}</p>
@@ -81,6 +83,10 @@ import { jobs } from '../data/site'
     margin: 0 0 2px;
     font-family: var(--font-text);
     letter-spacing: 0;
+  }
+  .co {
+    display: block;
+    font-weight: 400;
   }
   .place {
     color: var(--blue-mute);
