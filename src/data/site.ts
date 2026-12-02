@@ -112,7 +112,7 @@ export const jobs = [
     start: 'Nov 2016',
     end: 'Dec 2017',
     company: 'Purq',
-    role: 'Lead Developer, part-time',
+    role: 'Lead Developer',
     place: 'Remote, for a US company',
     text: 'I led development of Purq.com. It helped customers find fresh items and specials from local businesses.',
   },
