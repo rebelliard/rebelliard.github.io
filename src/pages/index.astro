@@ -46,9 +46,9 @@ const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.d
         <strong>{site.role}</strong>
         <span>{site.location}</span>
         <span class="sub">{site.origin}</span>
-        <div class="links">
-          <SocialLinks />
-        </div>
+      </div>
+      <div class="links">
+        <SocialLinks />
       </div>
     </div>
   </section>
@@ -167,9 +167,8 @@ const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.d
     color: var(--blue-mute);
   }
   .card .links {
-    display: flex;
-    gap: 18px;
-    margin-top: 4px;
+    grid-column: 2;
+    margin-top: -6px;
   }
 
   .beliefs,
@@ -237,6 +236,10 @@ const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.d
     }
     .card {
       grid-template-columns: 72px minmax(0, 1fr);
+    }
+    .card .links {
+      grid-column: 1 / -1;
+      margin-top: -4px;
     }
     .card img {
       width: 72px;
