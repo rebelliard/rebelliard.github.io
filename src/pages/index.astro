@@ -100,8 +100,6 @@ const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.d
     display: grid;
     grid-template-columns: 88px minmax(0, 1fr);
     gap: 16px;
-    border-top: 1.5px solid var(--blue-line);
-    padding-top: 16px;
   }
   .card img {
     width: 88px;
@@ -146,8 +144,12 @@ const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.d
     font-size: 1.25rem;
     line-height: 1.45;
     padding: 16px 0 16px 28px;
-    border-top: 1.5px solid var(--blue-line);
+    border-top: 1px solid var(--blue-rule);
     position: relative;
+  }
+  /* No divider right under the heading (first row of the two-column grid). */
+  .beliefs li:nth-child(-n + 2) {
+    border-top: none;
   }
   .beliefs li::before {
     content: '';
@@ -165,7 +167,7 @@ const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.d
     padding: 0;
   }
   .latest li {
-    border-top: 1.5px solid var(--blue-line);
+    border-top: 1px solid var(--blue-rule);
     padding: 14px 0;
   }
   .latest a {
@@ -188,6 +190,10 @@ const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.d
     }
     .beliefs ol {
       grid-template-columns: minmax(0, 1fr);
+    }
+    /* One column: only the first item sits right under the heading. */
+    .beliefs li:nth-child(2) {
+      border-top: 1px solid var(--blue-rule);
     }
     .card {
       grid-template-columns: 72px minmax(0, 1fr);

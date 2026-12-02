@@ -62,8 +62,12 @@ import { jobs } from '../data/site'
     display: grid;
     grid-template-columns: 9rem minmax(0, 1fr);
     gap: 8px 32px;
-    border-top: 1.5px solid var(--blue-line);
+    border-top: 1px solid var(--blue-rule);
     padding: 20px 0;
+  }
+  .jobs li:first-child {
+    border-top: none;
+    padding-top: 0;
   }
   .y {
     display: block;

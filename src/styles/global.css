@@ -8,12 +8,15 @@
   --blue: #1849c4;
   --blue-deep: #123a9e;
   --blue-line: rgba(255, 255, 255, 0.55);
+  /* Faint dividers inside a page. The footer keeps the stronger --blue-line / --paper-line. */
+  --blue-rule: rgba(255, 255, 255, 0.2);
   --blue-mute: #d6e2ff;
   --red: #ff5a3c;
   --paper: #f6f7fb;
   --paper-ink: #13245a;
   --paper-mute: #3d4c7a;
   --paper-line: #cdd5ee;
+  --paper-rule: #e2e7f4;
   --paper-card: #ffffff;
   --font-text: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
@@ -29,6 +32,7 @@
     --paper-ink: #e6ebfa;
     --paper-mute: #aab6dc;
     --paper-line: #2a3766;
+    --paper-rule: #1c2752;
     --paper-card: #16214a;
   }
 }
