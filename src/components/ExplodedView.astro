@@ -47,6 +47,33 @@ const top = [...skills].reverse()
   </ol>
   <p class="hint">Tap a plate to read about it.</p>
 </div>
+<script is:inline>
+  // Set the first state before the page is painted, so nothing jumps on load:
+  // the top plate starts open, and room is kept for the tallest description.
+  {
+    const root = document.currentScript.previousElementSibling
+    const items = [...root.querySelectorAll('li')]
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    root.dataset.ready = ''
+    items.forEach((li, j) => {
+      const on = !reduce && j === 0
+      li.classList.toggle('open', on)
+      li.querySelector('button').setAttribute('aria-expanded', String(on))
+    })
+    // With reduced motion nothing opens by itself, so no room is kept.
+    root.reserveSpace = () => {
+      root.style.minHeight = ''
+      if (reduce) return
+      const cs = getComputedStyle(root)
+      const rows = [...root.querySelectorAll('button')].reduce((n, b) => n + b.offsetHeight, 0)
+      const tallest = Math.max(...[...root.querySelectorAll('.desc')].map((d) => d.offsetHeight))
+      const hint = root.querySelector('.hint')?.offsetHeight ?? 0
+      root.style.minHeight =
+        parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + rows + tallest + hint + 'px'
+    }
+    root.reserveSpace()
+  }
+</script>
 
 <script>
   // Reading time: 200 words a minute (a little below the adult average, for dyslexic
@@ -64,9 +91,7 @@ const top = [...skills].reverse()
   document.querySelectorAll<HTMLElement>('.xv').forEach((root) => {
     const items = [...root.querySelectorAll<HTMLLIElement>('li')]
     const buttons = items.map((li) => li.querySelector('button') as HTMLButtonElement)
-    root.dataset.ready = ''
-
-    let openIndex = -1
+    let openIndex = items.findIndex((li) => li.classList.contains('open'))
     const open = (index: number) => {
       items.forEach((li, j) => {
         const on = j === index
@@ -75,24 +100,10 @@ const top = [...skills].reverse()
       })
       openIndex = index
     }
-    open(-1)
-
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    // Reserve room for the tallest description, so the content below never jumps while
-    // the cycle runs. With reduced motion nothing opens by itself, so no room is kept.
-    const reserve = () => {
-      root.style.minHeight = ''
-      if (reduceMotion) return
-      const cs = getComputedStyle(root)
-      const rows = buttons.reduce((sum, b) => sum + b.offsetHeight, 0)
-      const tallest = Math.max(
-        ...items.map((li) => (li.querySelector('.desc') as HTMLElement).offsetHeight),
-      )
-      const hint = root.querySelector<HTMLElement>('.hint')?.offsetHeight ?? 0
-      root.style.minHeight = `${parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + rows + tallest + hint}px`
-    }
-    reserve()
+    // Room for the tallest description is set by the inline script above; keep it right.
+    const reserve = () => (root as HTMLElement & { reserveSpace?: () => void }).reserveSpace?.()
     addEventListener('resize', reserve)
     document.fonts?.ready.then(reserve)
 
@@ -107,7 +118,18 @@ const top = [...skills].reverse()
       const r = el.getBoundingClientRect()
       return r.bottom > 0 && r.top < innerHeight
     }
+    // On a fresh load, people read the page heading first, so the first plate also
+    // gets the heading's reading time (only if the heading is on screen).
     let firstOpen = true
+    const headingTime = () => {
+      if (!firstOpen) return 0
+      firstOpen = false
+      const h1 = document.querySelector('h1')
+      const r = h1?.getBoundingClientRect()
+      return h1 && r && r.bottom > 0 && r.top < innerHeight
+        ? wordsIn(h1.textContent ?? '') * MS_PER_WORD * BUFFER
+        : 0
+    }
     const tick = () => {
       // Cycle only through plates that are on screen, so nothing opens out of sight.
       const onScreen = items.map((_, k) => k).filter((k) => inView(buttons[k]))
@@ -115,17 +137,7 @@ const top = [...skills].reverse()
       const next = pool.find((k) => k > openIndex) ?? pool[0]
       open(next)
       items.forEach((li, j) => li.classList.toggle('glint', j === next))
-      // On a fresh load, people read the page heading first, so the first plate also
-      // gets the heading's reading time (only if the heading is on screen).
-      let extra = 0
-      if (firstOpen) {
-        firstOpen = false
-        const h1 = document.querySelector('h1')
-        const r = h1?.getBoundingClientRect()
-        if (h1 && r && r.bottom > 0 && r.top < innerHeight)
-          extra = wordsIn(h1.textContent ?? '') * MS_PER_WORD * BUFFER
-      }
-      timer = window.setTimeout(tick, readMs(items[next]) + extra)
+      timer = window.setTimeout(tick, readMs(items[next]) + headingTime())
     }
     const pause = () => {
       clearTimeout(timer)
@@ -137,7 +149,7 @@ const top = [...skills].reverse()
       if (openIndex < 0) return tick()
       // Resuming: give the open plate its full reading time before moving on.
       items[openIndex].classList.add('glint')
-      timer = window.setTimeout(tick, readMs(items[openIndex]))
+      timer = window.setTimeout(tick, readMs(items[openIndex]) + headingTime())
     }
 
     buttons.forEach((b, j) =>
