@@ -25,10 +25,11 @@ export const intro =
 
 /** "What I believe" lines under the drawing. */
 export const beliefs = [
-  'AI changes how teams work, not only how fast they write code.',
-  'Teams learn by doing real work, with support.',
-  'Make the safe way the easy way.',
-  'Trust comes from evidence, not confidence.',
+  'A small team can now build what once needed a large one. The hard part is choosing what is worth building.',
+  'The best agent workflows teach themselves. Each mistake becomes a lesson the system remembers, with no one writing it down.',
+  'Human review is limited. Spend it on the changes that could hurt customers.',
+  'A shipped feature is not a solved problem. I want to see it work for real users before I call it done.',
+  'Teams learn AI best by using it on their own real work, with someone close by to help.',
 ]
 
 /** Plates in the exploded view. Oldest first. The item with `current: true` is drawn in red. */
