@@ -77,9 +77,13 @@ const top = [...skills].reverse()
     }
     open(-1)
 
-    // Reserve room for the tallest description, so the content below never jumps.
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    // Reserve room for the tallest description, so the content below never jumps while
+    // the cycle runs. With reduced motion nothing opens by itself, so no room is kept.
     const reserve = () => {
       root.style.minHeight = ''
+      if (reduceMotion) return
       const cs = getComputedStyle(root)
       const rows = buttons.reduce((sum, b) => sum + b.offsetHeight, 0)
       const tallest = Math.max(
@@ -92,7 +96,6 @@ const top = [...skills].reverse()
     addEventListener('resize', reserve)
     document.fonts?.ready.then(reserve)
 
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
     let timer = 0
     let picked = false // a visitor chose a plate; the cycle waits for a click outside
     let visible = false
@@ -384,7 +387,8 @@ const top = [...skills].reverse()
   }
   .hint {
     display: none;
-    margin: 8px 0 0;
+    /* Clear the bottom plate, which hangs below its row. */
+    margin: calc(var(--pw) * 0.25 + 8px) 0 0;
     font-size: 0.9375rem;
     color: var(--blue-mute);
   }
