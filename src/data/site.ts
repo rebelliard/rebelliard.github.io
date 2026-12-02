@@ -10,7 +10,7 @@ export const site = {
     'Staff Engineer in Stockholm. I help engineering teams build with AI, after many years of shipping software.',
   role: 'Staff Engineer at Mentimeter',
   location: 'Stockholm, Sweden',
-  origin: 'Originally from the Dominican Republic',
+  origin: 'Originally from the Dominican\u00A0Republic',
   /** Career start. The "years of shipping software" number is calculated from this date. */
   careerStart: '2009-01-01',
   links: [
@@ -97,7 +97,7 @@ export const jobs = [
     end: 'Sep 2021',
     company: '&frankly',
     role: 'Senior Frontend Engineer',
-    place: 'Dominican Republic, then Stockholm',
+    place: 'Dominican\u00A0Republic, then Stockholm',
     text: 'I built the front end of an employee engagement product with React and D3. I started as a contractor and moved to Stockholm in 2019.',
   },
   {
@@ -105,7 +105,7 @@ export const jobs = [
     end: 'Oct 2018',
     company: 'Vivial',
     role: 'Senior Full Stack Engineer',
-    place: 'Dominican Republic',
+    place: 'Dominican\u00A0Republic',
     text: 'I built Vivial Site Manager, a site builder for small businesses. In-house designers across the USA used it.',
   },
   {
@@ -121,7 +121,7 @@ export const jobs = [
     end: 'Sep 2017',
     company: 'Codemera',
     role: 'Full Stack Developer, then Frontend Developer',
-    place: 'Dominican Republic',
+    place: 'Dominican\u00A0Republic',
     text: 'I was the lead AngularJS developer for web apps with Python back ends. I also helped build REST APIs.',
   },
   {
@@ -129,7 +129,7 @@ export const jobs = [
     end: 'Jul 2012',
     company: 'INFOTEP',
     role: 'Full Stack Developer',
-    place: 'Dominican Republic',
+    place: 'Dominican\u00A0Republic',
     text: 'I gathered requirements, then designed and built internal web apps for the Dominican education system.',
   },
   {
@@ -137,7 +137,7 @@ export const jobs = [
     end: 'Apr 2010',
     company: 'Simetrica Consulting',
     role: 'Oracle PL/SQL Developer',
-    place: 'Dominican Republic',
+    place: 'Dominican\u00A0Republic',
     text: 'I built ASP.NET and PL/SQL apps for SaludCore, an information system for health and life insurance companies.',
   },
 ]
