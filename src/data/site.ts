@@ -23,10 +23,10 @@ export const site = {
 /** "What I believe" lines under the drawing. */
 export const beliefs = [
   'A small team can now build what once needed a large one. The hard part is choosing what is worth building.',
+  'A team that learns together goes further than a few AI stars working alone. When one person finds a better way, it becomes everyone’s way.',
   'The best agent workflows teach themselves. Each mistake becomes a lesson the system remembers, with no one writing it down.',
   'Human review is limited. Spend it on the changes that could hurt customers.',
   'A shipped feature is not a solved problem. I want to see it work for real users before I call it done.',
-  'A team that learns together goes further than a few AI stars working alone. When one person finds a better way, it becomes everyone’s way.',
 ]
 
 /** Plates in the exploded view. Oldest first. The item with `current: true` is drawn in red. */
@@ -59,7 +59,7 @@ export const skills = [
   {
     name: 'Teams + AI',
     year: 2026,
-    text: 'I help engineering teams build with AI: agentic workflows, internal tools and training.',
+    text: 'Shared agent workflows, internal tools and hands-on training, so whole teams get better together.',
     current: true,
   },
 ] as const
