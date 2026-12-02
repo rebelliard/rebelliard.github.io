@@ -1,20 +1,13 @@
 ---
 import { site } from '../data/site'
+import SocialLinks from './SocialLinks.astro'
 ---
 
 <footer class="site-footer wrap">
   <p>
     {site.name}. {site.role}. {site.location}.
   </p>
-  <ul>
-    {site.links.map((l) => (
-      <li>
-        <a href={l.href} rel="me noopener">
-          {l.label}
-        </a>
-      </li>
-    ))}
-  </ul>
+  <SocialLinks />
 </footer>
 
 <style>
