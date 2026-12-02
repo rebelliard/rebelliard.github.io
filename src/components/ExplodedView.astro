@@ -143,6 +143,56 @@ const top = [...skills].reverse()
       focused = false
       play()
     })
+    // Scroll follow: when the open plate scrolls out of view, open the nearest plate
+    // that is fully in view, below it when scrolling down, above it when scrolling up.
+    // This does not count as a click: a running cycle keeps running from the new plate,
+    // and a picked plate stays picked. The switch is instant and keeps the new plate
+    // where it was on screen, so nothing slides under the reader's finger.
+    let lock = 0
+    // A plate counts as visible once any of its name row is on screen.
+    const inView = (el: Element) => {
+      const r = el.getBoundingClientRect()
+      return r.bottom > 0 && r.top < innerHeight
+    }
+    const follow = () => {
+      if (openIndex < 0 || Date.now() < lock) return
+      const r = items[openIndex].getBoundingClientRect()
+      let j = -1
+      if (r.bottom < 0) {
+        j = buttons.findIndex((b, k) => k > openIndex && inView(b))
+      } else if (r.top > innerHeight) {
+        for (let k = openIndex - 1; k >= 0; k--)
+          if (inView(buttons[k])) {
+            j = k
+            break
+          }
+      }
+      if (j < 0) return
+      const before = buttons[j].getBoundingClientRect().top
+      root.classList.add('instant')
+      open(j)
+      scrollBy(0, buttons[j].getBoundingClientRect().top - before)
+      requestAnimationFrame(() => root.classList.remove('instant'))
+      lock = Date.now() + 300
+      if (timer) {
+        clearTimeout(timer)
+        items.forEach((li, k) => li.classList.toggle('glint', k === j))
+        timer = window.setTimeout(tick, readMs(items[j]))
+      }
+    }
+    let queued = false
+    addEventListener(
+      'scroll',
+      () => {
+        if (queued) return
+        queued = true
+        requestAnimationFrame(() => {
+          queued = false
+          follow()
+        })
+      },
+      { passive: true },
+    )
     // Run only while the drawing is on screen.
     new IntersectionObserver(
       ([e]) => {
@@ -161,6 +211,8 @@ const top = [...skills].reverse()
     --gap: clamp(46px, 5vw, 58px);
     --open-time: 0.45s;
     position: relative;
+    /* Scroll follow keeps the view steady itself; the browser must not also adjust. */
+    overflow-anchor: none;
     padding-top: calc(var(--pw) * 0.25);
     padding-bottom: calc(var(--pw) * 0.25 + 16px);
   }
@@ -187,6 +239,9 @@ const top = [...skills].reverse()
   .xv[data-ready] li {
     grid-template-rows: var(--gap) 0fr;
     transition: grid-template-rows var(--open-time) ease;
+  }
+  .xv.instant li {
+    transition: none;
   }
   .xv[data-ready] li.open {
     grid-template-rows: var(--gap) 1fr;
