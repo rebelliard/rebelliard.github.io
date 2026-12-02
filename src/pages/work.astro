@@ -18,9 +18,7 @@ import { jobs } from '../data/site'
         <li>
           <div class="when">
             <span class="y">{j.start.slice(-4)}</span>
-            <span class="range">
-              {j.start} to {j.end}
-            </span>
+            <span class="range">to {j.end === 'now' ? 'now' : j.end.slice(-4)}</span>
           </div>
           <div>
             {i === 0 && <span class="now">Now</span>}
