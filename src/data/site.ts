@@ -9,6 +9,8 @@ export const site = {
   description:
     'Staff Engineer in Stockholm. I help engineering teams build with AI, after many years of shipping software.',
   role: 'Staff Engineer at Mentimeter',
+  /** Short role for the footer. */
+  shortRole: 'Staff Engineer',
   location: 'Stockholm, Sweden',
   origin: 'From the Dominican\u00A0Republic',
   /** Career start. The "years of shipping software" number is calculated from this date. */

@@ -56,12 +56,14 @@ const top = [...skills].reverse()
 
     // Idle hint: one plate at a time, top to bottom, one per second, in a loop.
     // It is only visual: it does not select a plate or change the panel.
-    // It stops for good when someone selects a plate, and never runs with reduced motion.
+    // It pauses when someone selects a plate, and starts again when they click or tap
+    // outside the drawing (the selected plate stays selected). Never runs with reduced motion.
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const items = [...root.querySelectorAll<HTMLElement>('li')]
     let i = -1
     let timer = 0
     let stopped = false
+    let visible = false
     const step = () => {
       items.forEach((li) => li.classList.remove('glint'))
       i = (i + 1) % items.length
@@ -83,10 +85,20 @@ const top = [...skills].reverse()
         pause()
       }),
     )
+    document.addEventListener('pointerdown', (e) => {
+      if (!stopped || root.contains(e.target as Node)) return
+      stopped = false
+      if (visible) play()
+    })
     // Run only while the drawing is on screen.
-    new IntersectionObserver(([e]) => (e.isIntersecting ? play() : pause()), {
-      threshold: 0.4,
-    }).observe(root)
+    new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting
+        if (visible) play()
+        else pause()
+      },
+      { threshold: 0.4 },
+    ).observe(root)
   })
 </script>
 
