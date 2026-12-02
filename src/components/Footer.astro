@@ -1,0 +1,52 @@
+---
+import { site } from '../data/site'
+---
+
+<footer class="site-footer wrap">
+  <p>
+    {site.name}. {site.role}. {site.location}.
+  </p>
+  <ul>
+    {site.links.map((l) => (
+      <li>
+        <a href={l.href} rel="me noopener">
+          {l.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding-block: 28px 40px;
+    margin-top: 48px;
+    border-top: 1.5px solid currentColor;
+    font-size: 1rem;
+  }
+  :global(body.blueprint) .site-footer {
+    border-color: var(--blue-line);
+  }
+  :global(body.paper) .site-footer {
+    border-color: var(--paper-line);
+  }
+  p {
+    margin: 0;
+  }
+  ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    display: inline-block;
+    padding-block: 6px;
+  }
+</style>

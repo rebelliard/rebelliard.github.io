@@ -1,0 +1,142 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import ReadingSettings from '../../components/ReadingSettings.astro'
+import { readingMinutes } from '../../lib/reading'
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing', (p) => import.meta.env.DEV || !p.data.draft)
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }))
+}
+
+const { post } = Astro.props
+const { Content, headings } = await render(post)
+const sections = headings.filter((h) => h.depth === 2)
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+---
+
+<Base title={post.data.title} description={post.data.description} theme="paper" type="article">
+  <article class="wrap essay">
+    <p class="meta">
+      <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
+      <span>{readingMinutes(post.body)} min read</span>
+      {post.data.draft && <span class="draft">Draft</span>}
+    </p>
+    <h1>{post.data.title}</h1>
+    <ReadingSettings />
+    <aside class="tldr" aria-label="Summary">
+      <strong>TL;DR</strong>
+      <ul>
+        {post.data.tldr.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+    </aside>
+    {sections.length > 1 && (
+      <nav class="toc" aria-label="In this essay">
+        <strong>In this essay</strong>
+        <ol>
+          {sections.map((h) => (
+            <li>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="back">
+      <a href="/writing">All writing</a>
+    </p>
+  </article>
+</Base>
+
+<style>
+  .essay {
+    padding-block: clamp(24px, 5vw, 56px) 0;
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+    margin-inline: auto;
+  }
+  .meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    color: var(--paper-mute);
+    font-size: 1rem;
+    margin: 0 0 10px;
+  }
+  .draft {
+    background: var(--red);
+    color: #1a1a1a;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 0 6px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 0 0 20px;
+  }
+  .tldr {
+    background: var(--paper-card);
+    border: 1.5px solid var(--blue);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .tldr ul,
+  .toc ol {
+    margin: 6px 0 0;
+    padding-left: 22px;
+  }
+  .tldr li {
+    margin-bottom: 4px;
+  }
+  .toc {
+    margin-bottom: 28px;
+  }
+  .toc li {
+    margin-bottom: 4px;
+  }
+  .prose {
+    font-size: var(--text-size);
+    line-height: var(--leading);
+  }
+  .prose :global(h2) {
+    font-size: 1.5em;
+    line-height: 1.2;
+    margin: 1.6em 0 0.4em;
+    scroll-margin-top: 16px;
+  }
+  .prose :global(h3) {
+    font-size: 1.2em;
+    margin: 1.4em 0 0.3em;
+  }
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 1em;
+  }
+  .prose :global(em) {
+    font-style: normal;
+    font-weight: 700;
+  }
+  .prose :global(blockquote) {
+    margin: 1.2em 0;
+    padding-left: 16px;
+    border-left: 4px solid var(--red);
+  }
+  .prose :global(pre) {
+    overflow-x: auto;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 0.85em;
+  }
+  .prose :global(code) {
+    font-size: 0.9em;
+  }
+  .back {
+    margin-top: 40px;
+  }
+</style>

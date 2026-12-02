@@ -1,0 +1,38 @@
+name: Deploy
+
+# Builds the Astro site and publishes it to the `master` branch, which GitHub Pages serves.
+# The yearly run on 2 January keeps the build-time "years of shipping software" number current
+# for visitors without JavaScript. The browser updates it for everyone else.
+on:
+  push:
+    branches: [develop]
+  schedule:
+    - cron: '17 4 2 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: master
+          force_orphan: true
+          commit_message: 'deploy: ${{ github.sha }}'

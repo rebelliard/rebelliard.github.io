@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content'
+import { site } from '../data/site'
+
+const posts = await getCollection('writing', (p) => import.meta.env.DEV || !p.data.draft)
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const items = [
+  { href: '/work', label: 'Work' },
+  ...(posts.length ? [{ href: '/writing', label: 'Writing' }] : []),
+  { href: '/now', label: 'Now' },
+]
+---
+
+<header class="site-header wrap">
+  <a class="name" href="/">
+    {site.name}
+  </a>
+  <nav aria-label="Main">
+    {items.map((i) => (
+      <a href={i.href} aria-current={path.startsWith(i.href) ? 'page' : undefined}>
+        {i.label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+    padding-block: 24px 8px;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    line-height: 1;
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    gap: 20px;
+    font-size: 1.0625rem;
+  }
+  nav a {
+    text-decoration: none;
+    padding-block: 6px;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+  }
+</style>
