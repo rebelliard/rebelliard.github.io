@@ -7,7 +7,7 @@ export const site = {
   name: 'Rafael Belliard',
   title: 'Rafael Belliard',
   description:
-    'Staff Engineer in Stockholm. I help engineering teams build with AI, after many years of shipping software.',
+    'Staff Engineer in Stockholm, helping engineering teams build with AI after many years of shipping software.',
   role: 'Staff Engineer at Mentimeter',
   /** Short role for the footer. */
   shortRole: 'Staff Engineer',
@@ -25,10 +25,10 @@ export const site = {
 /** "What I believe" lines under the drawing. */
 export const beliefs = [
   'A small team can now build what once needed a large one. The hard part is choosing what is worth building.',
-  'A team that learns together goes further than a few AI stars working alone. When one person finds a better way, it becomes everyone’s way.',
-  'The best agent workflows teach themselves. Each mistake becomes a lesson the system remembers, with no one writing it down.',
+  'AI skills should spread across the whole team, not stay with a few experts. When one person finds a better way, everyone gets it.',
+  'A good agent workflow learns from its own mistakes. Each run makes the next one better.',
   'Human review is limited. Spend it on the changes that could hurt customers.',
-  'A shipped feature is not a solved problem. I want to see it work for real users before I call it done.',
+  'A feature is done when it works for real users, not when it ships.',
 ]
 
 /** Plates in the exploded view. Oldest first. The item with `current: true` is drawn in red. */
@@ -36,32 +36,32 @@ export const skills = [
   {
     name: 'Back end and data',
     year: 2009,
-    text: 'PL/SQL, ASP.NET and Django. I learned how data and systems fit together.',
+    text: 'Started with PL/SQL and ASP.NET apps for insurance companies, then Python back ends and REST APIs.',
   },
   {
     name: 'Front end',
     year: 2012,
-    text: 'AngularJS, then React and TypeScript. My core craft since 2012.',
+    text: 'Led AngularJS work, then moved to React and TypeScript.',
   },
   {
     name: 'Technical leadership',
     year: 2016,
-    text: 'I took the technical lead on a nascent product. Since then, I have set technical direction for teams and the products they build.',
+    text: 'Became the technical lead of a new product. Since then, setting technical direction for teams.',
   },
   {
     name: 'Developer experience',
     year: 2021,
-    text: 'Storybook, NX, TypeScript migrations and fast CI. I make other engineers faster.',
+    text: 'Tools for other engineers: Storybook, NX, TypeScript migrations and faster CI.',
   },
   {
     name: 'Architecture',
     year: 2023,
-    text: 'A new domain model for a whole product. I design systems that last.',
+    text: 'Helped build a new domain model for a whole product, so new features ship faster.',
   },
   {
     name: 'Teams + AI',
     year: 2026,
-    text: 'Shared agent workflows, internal tools and hands-on training, so whole teams get better together.',
+    text: 'Building agent workflows and internal tools, and helping teams adopt them.',
     current: true,
   },
 ] as const
@@ -74,7 +74,7 @@ export const jobs = [
     company: 'Mentimeter',
     role: 'Staff Engineer',
     place: 'Sweden',
-    text: 'I help engineering teams adopt AI. I build agentic workflows and internal tools, and I teach teams how to use them.',
+    text: 'Helping engineering teams adopt AI: building agentic workflows and internal tools, and supporting teams as they use them.',
   },
   {
     start: 'Feb 2023',
@@ -82,7 +82,7 @@ export const jobs = [
     company: 'Mentimeter',
     role: 'Senior Frontend Engineer',
     place: 'Sweden',
-    text: 'I owned the editor that presenters use to make presentations. I helped build a new domain model for the whole product. This made new features faster to build.',
+    text: 'Owned the editor that presenters use to make presentations. Helped build a new domain model for the whole product, which made new features faster to build.',
   },
   {
     start: 'Oct 2021',
@@ -90,7 +90,7 @@ export const jobs = [
     company: 'Epidemic Sound',
     role: 'Senior Full Stack Engineer',
     place: 'Sweden',
-    text: 'I built business-critical features. I made other engineers faster with Storybook, NX workspaces, TypeScript migrations and faster CI pipelines.',
+    text: 'Made other engineers faster with Storybook, NX workspaces, TypeScript migrations and faster CI pipelines.',
   },
   {
     start: 'Jan 2019',
@@ -98,7 +98,7 @@ export const jobs = [
     company: '&frankly',
     role: 'Senior Frontend Engineer',
     place: 'Sweden',
-    text: 'I worked on the front end of an employee engagement product, with React and D3.',
+    text: 'Worked on the front end of an employee engagement product, with React and D3.',
   },
   {
     start: 'Sep 2017',
@@ -106,7 +106,7 @@ export const jobs = [
     company: 'Vivial',
     role: 'Senior Full Stack Engineer',
     place: 'Dominican\u00A0Republic',
-    text: 'I built Vivial Site Manager, a site builder for small businesses. In-house designers across the USA used it.',
+    text: 'Built Vivial Site Manager, a site builder for small businesses, used by in-house designers across the USA.',
   },
   {
     start: 'Nov 2016',
@@ -114,7 +114,7 @@ export const jobs = [
     company: 'Purq',
     role: 'Lead Developer',
     place: 'USA (remote)',
-    text: 'I led development of Purq.com. It helped customers find fresh items and specials from local businesses.',
+    text: 'Led development of Purq.com, which helped customers find fresh items and specials from local businesses.',
   },
   {
     start: 'Jun 2012',
@@ -122,7 +122,7 @@ export const jobs = [
     company: 'Codemera',
     role: 'Full Stack Developer',
     place: 'Dominican\u00A0Republic',
-    text: 'I was the lead AngularJS developer for web apps with Python back ends. I also helped build REST APIs.',
+    text: 'Lead AngularJS developer for web apps with Python back ends. Also helped build REST APIs.',
   },
   {
     start: 'May 2010',
@@ -130,7 +130,7 @@ export const jobs = [
     company: 'INFOTEP',
     role: 'Full Stack Developer',
     place: 'Dominican\u00A0Republic',
-    text: 'I gathered requirements, then designed and built internal web apps for the Dominican education system.',
+    text: 'Gathered requirements, then designed and built internal web apps for the Dominican education system.',
   },
   {
     start: 'Jan 2009',
@@ -138,7 +138,7 @@ export const jobs = [
     company: 'Simetrica Consulting',
     role: 'Oracle PL/SQL Developer',
     place: 'Dominican\u00A0Republic',
-    text: 'I built ASP.NET and PL/SQL apps for health and life insurance companies.',
+    text: 'Built ASP.NET and PL/SQL apps for health and life insurance companies.',
   },
 ]
 
