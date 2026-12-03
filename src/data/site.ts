@@ -80,7 +80,7 @@ export const jobs = [
     company: 'Mentimeter',
     role: 'Senior Frontend Engineer',
     place: 'Sweden',
-    text: 'Built features for the editor where people create presentations their audience can interact with. Helped build a new domain model for the whole product, which made new features faster to build.',
+    text: 'Built features for the editor where people create presentations their audience can interact with. Then helped build a new domain model for the whole product, which made new features faster to build.',
   },
   {
     start: 'Oct 2021',
