@@ -24,7 +24,7 @@ export const site = {
 export const beliefs = [
   'A small team can now build what once needed a large one. The hard part is choosing what is worth building.',
   'AI skills should spread across the whole team, not stay with a few experts. When one person finds a better way, everyone gets it.',
-  'A good agent workflow learns from its own mistakes. Each run makes the next one better.',
+  'A good agentic workflow learns from its own mistakes. Each run makes the next one better.',
   'Human review is limited. Spend it on the changes that could hurt customers.',
   'A feature is done when it works for real users, not when it ships.',
 ]
@@ -59,7 +59,7 @@ export const skills = [
   {
     name: 'Teams + AI',
     year: 2026,
-    text: 'Building agent workflows and internal tools, and helping teams adopt them.',
+    text: 'Building agentic workflows and internal tools, and helping teams adopt them.',
     current: true,
   },
 ] as const
