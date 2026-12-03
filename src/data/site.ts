@@ -44,7 +44,7 @@ export const skills = [
   {
     name: 'Technical leadership',
     year: 2016,
-    text: 'Became the technical lead of a new product. Since then, setting technical direction for teams.',
+    text: 'Became the technical lead of a new product, and have set technical direction for teams since.',
   },
   {
     name: 'Developer experience',
