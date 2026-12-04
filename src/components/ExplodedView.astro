@@ -154,6 +154,12 @@ const top = [...skills].reverse()
 
     buttons.forEach((b, j) =>
       b.addEventListener('click', () => {
+        // Count visitor taps that open a plate (never the idle cycle).
+        if (openIndex !== j)
+          (window as Window & { umami?: { track: (e: string, d?: object) => void } }).umami?.track(
+            'Plate opened',
+            { plate: b.querySelector('.nm')?.textContent ?? '' },
+          )
         picked = true
         pause()
         // Clicking the open plate collapses it, whether the visitor or the cycle opened it.

@@ -11,6 +11,11 @@ export const site = {
   role: 'Staff Engineer at Mentimeter',
   location: 'Stockholm, Sweden',
   origin: 'From the Dominican\u00A0Republic',
+  /**
+   * Umami Cloud website ID (Settings → Websites). Empty means no analytics script.
+   * Umami sets no cookies and stores no personal data, so no consent banner is needed.
+   */
+  umamiWebsiteId: '04fbc85a-d6d3-4deb-8e09-5bc373ebdec8',
   /** Career start. The "years of shipping software" number is calculated from this date. */
   careerStart: '2009-01-01',
   links: [
