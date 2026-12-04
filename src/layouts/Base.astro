@@ -93,5 +93,14 @@ const hasFeed = (await getCollection('writing', (p) => !p.data.draft)).length > 
         if (y > 0) document.querySelectorAll('[data-years]').forEach((e) => (e.textContent = y))
       }
     </script>
+    {import.meta.env.PROD && site.umamiWebsiteId && (
+      <script
+        is:inline
+        defer
+        src="https://cloud.umami.is/script.js"
+        data-website-id={site.umamiWebsiteId}
+        data-domains="rafael.do"
+      />
+    )}
   </body>
 </html>
