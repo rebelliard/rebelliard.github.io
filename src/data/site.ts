@@ -40,7 +40,7 @@ export const skills = [
   {
     name: 'Back end and data',
     year: 2009,
-    text: 'Started with PL/SQL and ASP.NET apps for insurance companies, then Python back ends and REST APIs.',
+    text: 'Started with PL/SQL and ASP.NET apps for large companies, then Python back ends and REST APIs.',
   },
   {
     name: 'Front end',
