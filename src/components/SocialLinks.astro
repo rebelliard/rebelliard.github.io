@@ -12,25 +12,27 @@ const icons: Record<string, string> = {
 ---
 
 <ul class="social">
-  {site.links.map((l) => (
-    <li>
-      <a href={l.href} rel="me noopener" data-umami-event={`Outbound: ${l.label}`}>
-        {icons[l.label] && (
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d={icons[l.label]} />
-          </svg>
-        )}
-        {l.label === 'X' ? (
-          <span>
-            <s aria-hidden="true">Twitter</s> <span class="t">X</span>
-            <span class="visually-hidden">, formerly Twitter</span>
-          </span>
-        ) : (
-          <span class="t">{l.label}</span>
-        )}
-      </a>
-    </li>
-  ))}
+  {site.links
+    .filter((l) => !('hidden' in l && l.hidden))
+    .map((l) => (
+      <li>
+        <a href={l.href} rel="me noopener" data-umami-event={`Outbound: ${l.label}`}>
+          {icons[l.label] && (
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d={icons[l.label]} />
+            </svg>
+          )}
+          {l.label === 'X' ? (
+            <span>
+              <s aria-hidden="true">Twitter</s> <span class="t">X</span>
+              <span class="visually-hidden">, formerly Twitter</span>
+            </span>
+          ) : (
+            <span class="t">{l.label}</span>
+          )}
+        </a>
+      </li>
+    ))}
 </ul>
 
 <style>
