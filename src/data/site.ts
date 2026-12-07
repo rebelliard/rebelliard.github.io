@@ -21,7 +21,8 @@ export const site = {
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rebelliard' },
     { label: 'GitHub', href: 'https://github.com/rebelliard' },
-    { label: 'X', href: 'https://x.com/rebelliard' },
+    // Hidden: no recent posts there. Set hidden to false to show it again.
+    { label: 'X', href: 'https://x.com/rebelliard', hidden: true },
   ],
 }
 
